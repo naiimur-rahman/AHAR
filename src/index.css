@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #fafbf9;
+  --bg-surface: #ffffff;
+  --bg-muted: #f3f4f1;
+  --bg-halo: #fef3c7;
+  --bg-halo-secondary: #dcfce7;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e7eb;
+  --ahar-amber: #f59e0b;
+  --ahar-amber-deep: #d97706;
+  --ahar-green: #16a34a;
+  --ahar-green-deep: #15803d;
+  --ahar-dark: #0a0b0d;
+  --grid-line: rgba(17, 24, 39, 0.035);
+}
+
+.dark {
+  --bg-canvas: #0b0e11;
+  --bg-surface: #13171c;
+  --bg-muted: #1a2026;
+  --bg-halo: rgba(245, 158, 11, 0.14);
+  --bg-halo-secondary: rgba(22, 163, 74, 0.14);
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.03);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Hind Siliguri', 'Inter', sans-serif;
+}
+
+/* Ahar warm minimal hero backdrop (original, subtle radial warmth) */
+.hero-diagonal-grid {
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 14% 72%, rgba(22, 163, 74, 0.05) 0%, transparent 40%);
+}
+
+/* Smooth Steadfast-style floating & vehicle animations */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.2deg);
+  }
+}
+
+@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scaleY(0.9);
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scaleY(1.1);
+  }
+}
+
+@keyframes roadDashScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-64px);
+  }
+}
+
+@keyframes curbDotTravel {
+  0% {
+    left: 7%;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  4% {
+    left: 7%;
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  12% {
+    left: 7%;
+    opacity: 1;
+    transform: scale(1);
+  }
+  36% {
+    left: 41%;
+    opacity: 1;
+    transform: scale(1);
+  }
+  44% {
+    left: 41%;
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  50% {
+    left: 41%;
+    opacity: 1;
+    transform: scale(1);
+  }
+  78% {
+    left: 88%;
+    opacity: 1;
+    transform: scale(1);
+  }
+  86% {
+    left: 88%;
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  94% {
+    left: 88%;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    left: 7%;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes riderBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes vanBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes panSizzle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-float-card {
+  animation: floatCard 4.2s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+.animate-steam-1 {
+  animation: steamRise 2.8s ease-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamRise 2.8s ease-out infinite;
+  animation-delay: 0.9s;
+}
+
+.animate-steam-3 {
+  animation: steamRise 2.8s ease-out infinite;
+  animation-delay: 1.7s;
+}
+
+.road-dashes-pattern {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.35) 0 24px,
+    transparent 24px 64px
+  );
+}
+
+.animate-road-dashes {
+  animation: roadDashScroll 3.5s linear infinite;
+}
+
+.animate-curb-dot {
+  animation: curbDotTravel 14s ease-in-out infinite;
+}
+
+.animate-rider-bob {
+  animation: riderBob 1.4s ease-in-out infinite;
+}
+
+.animate-van-bob {
+  animation: vanBob 1.8s ease-in-out infinite;
+}
+
+.animate-pan-sizzle {
+  animation: panSizzle 1.4s ease-in-out infinite;
+}
+
+/* Scroll reveal (fast, reliable, never leaves blank sections) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-float-card,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-road-dashes,
+  .animate-curb-dot,
+  .animate-rider-bob,
+  .animate-van-bob {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
